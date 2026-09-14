@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Turnkey — contractor platform MVP
 
-## Getting Started
+A **product catalog + sales/CRM + validation framework** for a turnkey contractor business platform.
 
-First, run the development server:
+This is not a field-service operating system. Product modules and managed services are defined, sold, trialed, and measured here. Operational engines (voice AI, Stripe, calendars, SEO automation, and so on) stay placeholders until demand justifies them.
+
+## Stack
+
+Next.js (App Router), TypeScript, Tailwind CSS v4, Prisma, SQLite.
+
+## Setup
 
 ```bash
+npm install
+npx prisma generate
+npx prisma db push
+npx prisma db seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Public catalog: [http://localhost:3000](http://localhost:3000)
+- Staff desk: [http://localhost:3000/admin/login](http://localhost:3000/admin/login)
+- Default admin: `admin@turnkey.local` / `turnkey-admin` (see `.env.example`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Reset demo data:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run db:reset
+```
 
-## Learn More
+## What is in the catalog
 
-To learn more about Next.js, take a look at the following resources:
+**Product modules:** Website, AI Receptionist, Quotes & Sales, Scheduling & Jobs, Customer Management, Get Paid, Compliance & Documentation, Business Intelligence.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Managed services:** Website Management, Local SEO, Google Business Profile Management, Lead Generation, Lead Qualification, Sales Follow-Up, Customer Reactivation, Review Generation, Compliance Administration, Network Opportunities.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Every offering can be shown publicly, attached to a prospect, trialed, subscribed (placeholder MRR), and scored for demand. Nothing in the catalog is a live product engine.
 
-## Deploy on Vercel
+## Investment rule
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Customer demand and economics decide engineering investment. The validation dashboard ranks offerings from interest, trials, conversion, paying customers, strategic importance, and technical complexity. Thresholds are not hardcoded.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Third party first: AI Receptionist → existing phone AI provider. Get Paid → track conceptually, Stripe later. Managed services → existing tools and human labor.

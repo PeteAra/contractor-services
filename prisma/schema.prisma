@@ -1,0 +1,287 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum OfferingType {
+  PRODUCT
+  MANAGED_SERVICE
+}
+
+enum ValidationStatus {
+  IDEA
+  DEFINED
+  VALIDATING
+  PILOT
+  ACTIVE
+  SCALING
+  RETIRING
+}
+
+enum ImplementationStatus {
+  NOT_STARTED
+  PLACEHOLDER
+  INTEGRATING
+  PARTIAL
+  PROPRIETARY
+}
+
+enum InvestmentStage {
+  MANUAL_THIRD_PARTY
+  INTEGRATION
+  PARTIAL_OWNERSHIP
+  PROPRIETARY
+}
+
+enum Complexity {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum ContractorStatus {
+  PROSPECT
+  TRIAL
+  CUSTOMER
+  CHURNED
+  UNQUALIFIED
+}
+
+enum InterestSource {
+  WEB_FORM
+  SALES_CALL
+  EMAIL
+  REFERRAL
+  OTHER
+}
+
+enum OpportunityStage {
+  NEW
+  QUALIFIED
+  TRIAL
+  PROPOSAL
+  WON
+  LOST
+}
+
+enum ActivityType {
+  CALL
+  EMAIL
+  MEETING
+  NOTE
+  DEMO
+}
+
+enum TrialStatus {
+  PLANNED
+  ACTIVE
+  COMPLETED
+  CONVERTED
+  CANCELLED
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAUSED
+  CANCELLED
+  PAST_DUE
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  sessions     Session[]
+  createdAt    DateTime  @default(now())
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Offering {
+  id                           String               @id @default(cuid())
+  type                         OfferingType
+  slug                         String               @unique
+  name                         String
+  tagline                      String
+  description                  String
+  targetCustomer               String
+  problemSolved                String?
+  whatWeDo                     String?
+  features                     Json
+  featureRoadmap               Json
+  pricingPlaceholder           String
+  pricingNotes                 String               @default("")
+  monthlyPriceCents            Int?
+  trialCapable                 Boolean              @default(true)
+  trialDurationDays            Int                  @default(14)
+  dependencies                 String               @default("")
+  potentialIntegrations        String               @default("")
+  providerPlaceholder          String               @default("")
+  requiredTools                String               @default("")
+  humanLaborRequirements       String               @default("")
+  automationOpportunities      String               @default("")
+  implementationStatus         ImplementationStatus @default(PLACEHOLDER)
+  validationStatus             ValidationStatus     @default(DEFINED)
+  investmentStage              InvestmentStage      @default(MANUAL_THIRD_PARTY)
+  technicalComplexity          Complexity           @default(MEDIUM)
+  strategicImportance          Complexity           @default(MEDIUM)
+  estimatedGrossMarginPct      Int?
+  thirdPartyCostNotes          String               @default("")
+  estimatedThirdPartyCostCents Int?
+  estimatedLaborHoursPerMonth  Float?
+  manualEffortNotes            String               @default("")
+  isPublic                     Boolean              @default(true)
+  sortOrder                    Int                  @default(0)
+  createdAt                    DateTime             @default(now())
+  updatedAt                    DateTime             @updatedAt
+
+  interests        Interest[]
+  opportunityLinks OpportunityOffering[]
+  trials           Trial[]
+  subscriptions    Subscription[]
+  feedback         Feedback[]
+}
+
+model Contractor {
+  id          String           @id @default(cuid())
+  companyName String
+  contactName String
+  email       String
+  phone       String           @default("")
+  trade       String           @default("")
+  serviceArea String           @default("")
+  website     String           @default("")
+  status      ContractorStatus @default(PROSPECT)
+  notes       String           @default("")
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  interests     Interest[]
+  opportunities Opportunity[]
+  activities    Activity[]
+  trials        Trial[]
+  subscriptions Subscription[]
+  feedback      Feedback[]
+}
+
+model Interest {
+  id           String         @id @default(cuid())
+  contractorId String
+  contractor   Contractor     @relation(fields: [contractorId], references: [id], onDelete: Cascade)
+  offeringId   String
+  offering     Offering       @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+  source       InterestSource @default(WEB_FORM)
+  notes        String         @default("")
+  createdAt    DateTime       @default(now())
+
+  @@index([offeringId])
+  @@index([contractorId])
+}
+
+model Opportunity {
+  id                  String           @id @default(cuid())
+  contractorId        String
+  contractor          Contractor       @relation(fields: [contractorId], references: [id], onDelete: Cascade)
+  name                String
+  stage               OpportunityStage @default(NEW)
+  estimatedValueCents Int?
+  nextAction          String           @default("")
+  nextActionAt        DateTime?
+  notes               String           @default("")
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+
+  offerings  OpportunityOffering[]
+  activities Activity[]
+}
+
+model OpportunityOffering {
+  opportunityId String
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  offeringId    String
+  offering      Offering    @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+
+  @@id([opportunityId, offeringId])
+}
+
+model Activity {
+  id            String       @id @default(cuid())
+  contractorId  String
+  contractor    Contractor   @relation(fields: [contractorId], references: [id], onDelete: Cascade)
+  opportunityId String?
+  opportunity   Opportunity? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+  type          ActivityType @default(NOTE)
+  body          String
+  occurredAt    DateTime     @default(now())
+  createdAt     DateTime     @default(now())
+
+  @@index([contractorId])
+}
+
+model Trial {
+  id           String      @id @default(cuid())
+  contractorId String
+  contractor   Contractor  @relation(fields: [contractorId], references: [id], onDelete: Cascade)
+  offeringId   String
+  offering     Offering    @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+  startedAt    DateTime
+  endsAt       DateTime
+  status       TrialStatus @default(PLANNED)
+  resultNotes  String      @default("")
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  subscription Subscription?
+
+  @@index([offeringId])
+  @@index([contractorId])
+}
+
+model Subscription {
+  id           String             @id @default(cuid())
+  contractorId String
+  contractor   Contractor         @relation(fields: [contractorId], references: [id], onDelete: Cascade)
+  offeringId   String
+  offering     Offering           @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+  status       SubscriptionStatus @default(ACTIVE)
+  mrrCents     Int                @default(0)
+  startedAt    DateTime
+  cancelledAt  DateTime?
+  notes        String             @default("")
+  trialId      String?            @unique
+  trial        Trial?             @relation(fields: [trialId], references: [id], onDelete: SetNull)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  @@index([offeringId])
+  @@index([contractorId])
+}
+
+model Feedback {
+  id           String      @id @default(cuid())
+  contractorId String
+  contractor   Contractor  @relation(fields: [contractorId], references: [id], onDelete: Cascade)
+  offeringId   String?
+  offering     Offering?   @relation(fields: [offeringId], references: [id], onDelete: SetNull)
+  rating       Int
+  body         String
+  createdAt    DateTime    @default(now())
+
+  @@index([offeringId])
+}
