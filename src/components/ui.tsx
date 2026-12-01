@@ -13,13 +13,14 @@ export function Button({
 }: {
   children: ReactNode;
   href?: string;
-  variant?: "primary" | "secondary" | "ghost" | "danger";
+  variant?: "primary" | "secondary" | "ghost" | "onDark" | "danger";
   className?: string;
 } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const styles = {
     primary: "bg-copper text-white hover:bg-copper-dark",
     secondary: "bg-forest text-cream hover:bg-forest-deep",
     ghost: "border border-line bg-paper text-ink hover:bg-sand",
+    onDark: "border border-white/20 bg-transparent text-cream hover:bg-white/10",
     danger: "bg-danger text-white hover:opacity-90",
   }[variant];
   const cls = cn(

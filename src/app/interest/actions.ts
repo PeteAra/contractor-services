@@ -13,7 +13,7 @@ const schema = z.object({
   phone: z.string().optional(),
   trade: z.string().optional(),
   serviceArea: z.string().optional(),
-  offeringId: z.string().min(1),
+  offeringId: z.string().optional(),
   notes: z.string().optional(),
 });
 
@@ -25,7 +25,7 @@ export async function submitInterest(formData: FormData) {
     phone: formString(formData, "phone"),
     trade: formString(formData, "trade"),
     serviceArea: formString(formData, "serviceArea"),
-    offeringId: formString(formData, "offeringId"),
+    offeringId: formString(formData, "offeringId") || undefined,
     notes: formString(formData, "notes"),
   });
 
@@ -34,8 +34,11 @@ export async function submitInterest(formData: FormData) {
   }
 
   const data = parsed.data;
-  const offering = await prisma.offering.findUnique({ where: { id: data.offeringId } });
-  if (!offering || !offering.isPublic) {
+  const offering = data.offeringId
+    ? await prisma.offering.findUnique({ where: { id: data.offeringId } })
+    : null;
+
+  if (data.offeringId && (!offering || !offering.isPublic)) {
     redirect("/interest?error=1");
   }
 
@@ -54,7 +57,7 @@ export async function submitInterest(formData: FormData) {
         trade: data.trade ?? "",
         serviceArea: data.serviceArea ?? "",
         status: "PROSPECT",
-        notes: "Created from public interest form.",
+        notes: "Created from public contact form.",
       },
     }));
 
@@ -71,20 +74,23 @@ export async function submitInterest(formData: FormData) {
     });
   }
 
-  await prisma.interest.create({
-    data: {
-      contractorId: contractor.id,
-      offeringId: offering.id,
-      source: InterestSource.WEB_FORM,
-      notes: data.notes ?? "",
-    },
-  });
+  if (offering) {
+    await prisma.interest.create({
+      data: {
+        contractorId: contractor.id,
+        offeringId: offering.id,
+        source: InterestSource.WEB_FORM,
+        notes: data.notes ?? "",
+      },
+    });
+  }
 
+  const topic = offering ? offering.name : "a general conversation";
   await prisma.activity.create({
     data: {
       contractorId: contractor.id,
       type: "NOTE",
-      body: `Web interest in ${offering.name}${data.notes ? `: ${data.notes}` : ""}`,
+      body: `Web inquiry about ${topic}${data.notes ? `: ${data.notes}` : ""}`,
     },
   });
 

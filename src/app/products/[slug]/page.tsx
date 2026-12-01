@@ -1,9 +1,4 @@
-import { notFound } from "next/navigation";
-import { OfferingDetail } from "@/components/OfferingDetail";
-import { PublicShell } from "@/components/PublicShell";
-import { prisma } from "@/lib/db";
-
-export const dynamic = "force-dynamic";
+import { redirect } from "next/navigation";
 
 export default async function ProductPage({
   params,
@@ -11,14 +6,5 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const offering = await prisma.offering.findFirst({
-    where: { slug, type: "PRODUCT", isPublic: true },
-  });
-  if (!offering) notFound();
-
-  return (
-    <PublicShell>
-      <OfferingDetail offering={offering} />
-    </PublicShell>
-  );
+  redirect(`/services/${slug}`);
 }

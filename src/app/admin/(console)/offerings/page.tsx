@@ -1,6 +1,6 @@
 import { Badge, Button, PageHeader } from "@/components/ui";
 import { money } from "@/lib/format";
-import { offeringTypeLabels, validationLabels } from "@/lib/labels";
+import { offeringTypeLabels, serviceCategoryLabels, validationLabels } from "@/lib/labels";
 import { prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -21,6 +21,7 @@ export default async function OfferingsPage() {
             <tr>
               <th className="px-3 py-3">Name</th>
               <th className="px-3 py-3">Type</th>
+              <th className="px-3 py-3">Category</th>
               <th className="px-3 py-3">Validation</th>
               <th className="px-3 py-3">Price</th>
               <th className="px-3 py-3">Public</th>
@@ -35,6 +36,9 @@ export default async function OfferingsPage() {
                   </a>
                 </td>
                 <td className="px-3 py-3">{offeringTypeLabels[offering.type]}</td>
+                <td className="px-3 py-3">
+                  {offering.serviceCategory ? serviceCategoryLabels[offering.serviceCategory] : "—"}
+                </td>
                 <td className="px-3 py-3">
                   <Badge>{validationLabels[offering.validationStatus]}</Badge>
                 </td>

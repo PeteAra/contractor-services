@@ -1,10 +1,14 @@
 import { PublicShell } from "@/components/PublicShell";
 import { Button, PageHeader, Select, TextArea, TextInput, Field } from "@/components/ui";
+import { categories } from "@/lib/categories";
 import { prisma } from "@/lib/db";
 import { submitInterest } from "./actions";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Get a trial" };
+export const metadata = {
+  title: "Let’s talk",
+  description: "Tell us about the business and what is getting in the way. A person will follow up.",
+};
 
 export default async function InterestPage({
   searchParams,
@@ -13,25 +17,23 @@ export default async function InterestPage({
 }) {
   const params = await searchParams;
   const offerings = await prisma.offering.findMany({
-    where: { isPublic: true },
+    where: { isPublic: true, serviceCategory: { not: null } },
     orderBy: { sortOrder: "asc" },
   });
-  const selected =
-    offerings.find((item) => item.slug === params.offering)?.id ?? offerings[0]?.id ?? "";
+  const selected = offerings.find((item) => item.slug === params.offering)?.id ?? "";
 
   return (
     <PublicShell>
       <div className="mx-auto max-w-2xl px-4 py-14">
         <PageHeader
-          title="Tell us what you want to try"
-          description="This is a request, not a software install. We’ll follow up, open a trial if it’s a fit, and use the result to decide what to build."
+          title="Let’s talk about your business"
+          description="Tell us what is getting in the way — customers, missed calls, follow-up, or tools that do not talk to each other. A person will follow up. This is a conversation, not a software install."
         />
         {params.sent ? (
           <div className="rounded-xl border border-forest/20 bg-forest/5 px-5 py-8 text-forest">
             <p className="serif text-2xl">We have it.</p>
             <p className="mt-2 text-sm leading-6">
-              Your interest is on the list. A person — not an automated onboarding flow — will take
-              the next step.
+              A person will follow up. Nothing is turned on automatically.
             </p>
           </div>
         ) : (
@@ -56,26 +58,36 @@ export default async function InterestPage({
               <Field label="Phone">
                 <TextInput name="phone" />
               </Field>
-              <Field label="Trade">
+              <Field label="Trade or industry">
                 <TextInput name="trade" placeholder="Plumbing, HVAC, electrical…" />
               </Field>
             </div>
             <Field label="Service area">
               <TextInput name="serviceArea" />
             </Field>
-            <Field label="Offering">
-              <Select name="offeringId" defaultValue={selected} required>
-                {offerings.map((offering) => (
-                  <option key={offering.id} value={offering.id}>
-                    {offering.type === "PRODUCT" ? "Product" : "Service"} · {offering.name}
-                  </option>
+            <Field label="What should we talk about?" hint="Optional. Pick a starting point or leave this on not sure.">
+              <Select name="offeringId" defaultValue={selected}>
+                <option value="">Not sure yet</option>
+                {categories.map((category) => (
+                  <optgroup key={category.key} label={category.name}>
+                    {offerings
+                      .filter((offering) => offering.serviceCategory === category.key)
+                      .map((offering) => (
+                        <option key={offering.id} value={offering.id}>
+                          {offering.name}
+                        </option>
+                      ))}
+                  </optgroup>
                 ))}
               </Select>
             </Field>
-            <Field label="What would make this worth paying for?">
-              <TextArea name="notes" />
+            <Field label="What’s getting in the way?">
+              <TextArea
+                name="notes"
+                placeholder="Customers, missed calls, slow follow-up, tools that don’t talk to each other…"
+              />
             </Field>
-            <Button type="submit">Submit interest</Button>
+            <Button type="submit">Send message</Button>
           </form>
         )}
       </div>

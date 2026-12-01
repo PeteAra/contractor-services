@@ -5,6 +5,7 @@ import {
   ImplementationStatus,
   InvestmentStage,
   OfferingType,
+  ServiceCategory,
   ValidationStatus,
 } from "@prisma/client";
 import { revalidatePath } from "next/cache";
@@ -18,6 +19,18 @@ import {
   linesToArray,
 } from "@/lib/format";
 
+function formCategory(form: FormData): ServiceCategory | null {
+  const value = formString(form, "serviceCategory");
+  if (
+    value === "CUSTOMER_ACQUISITION" ||
+    value === "BUSINESS_AUTOMATION" ||
+    value === "CUSTOM_TECHNOLOGY"
+  ) {
+    return value;
+  }
+  return null;
+}
+
 function slugify(value: string) {
   return value
     .toLowerCase()
@@ -30,6 +43,7 @@ function offeringFromForm(form: FormData) {
   const slug = slugify(formString(form, "slug") || name);
   return {
     type: formString(form, "type") as OfferingType,
+    serviceCategory: formCategory(form),
     slug,
     name,
     tagline: formString(form, "tagline"),
@@ -69,6 +83,7 @@ export async function createOffering(formData: FormData) {
   const data = offeringFromForm(formData);
   const created = await prisma.offering.create({ data });
   revalidatePath("/");
+  revalidatePath("/services");
   redirect(`/admin/offerings/${created.id}`);
 }
 
@@ -77,6 +92,7 @@ export async function updateOffering(formData: FormData) {
   const data = offeringFromForm(formData);
   await prisma.offering.update({ where: { id }, data });
   revalidatePath("/");
+  revalidatePath("/services");
   revalidatePath("/admin");
   redirect(`/admin/offerings/${id}`);
 }

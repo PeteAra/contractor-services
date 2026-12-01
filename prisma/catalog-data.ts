@@ -5,23 +5,23 @@ type OfferingSeed = Prisma.OfferingCreateManyInput;
 export const offeringSeeds: OfferingSeed[] = [
   {
     type: "PRODUCT",
+    serviceCategory: "CUSTOMER_ACQUISITION",
     slug: "website",
     name: "Website",
-    tagline: "A contractor site that captures jobs, not just looks busy.",
+    tagline: "A site that captures jobs, not just looks busy.",
     description:
-      "A professional business website with service pages, quote forms, lead capture, analytics, basic SEO, and hosting. Sold and trialed as a product module — the first builds can be fulfilled with existing site tools until demand justifies a deeper platform.",
+      "A professional business website with clear service pages, quote forms, and a path for customers to contact you. We use proven site tools and hosting so you get a working presence without waiting on a custom platform. Landing pages and conversion-focused updates are part of the same work when a campaign or service line needs its own page.",
     targetCustomer:
       "Owner-operators and small crews whose online presence is a Facebook page, an outdated brochure site, or nothing at all.",
     problemSolved:
-      "Homeowners cannot tell what you do, whether you serve their town, or how to request a quote — so they call the next company.",
+      "Customers cannot tell what you do, whether you serve their town, or how to request a quote — so they call the next company.",
     features: [
-      "Business website",
-      "Service pages",
-      "Contact/quote forms",
-      "Lead capture",
-      "Analytics",
-      "Basic SEO",
-      "Hosting/deployment",
+      "Business website that explains what you do",
+      "Service pages and landing pages",
+      "Contact and quote forms",
+      "Lead capture so inquiries do not vanish",
+      "Basic search visibility on the pages that matter",
+      "Hosting and upkeep of the live site",
     ],
     featureRoadmap: [
       "Trade-specific templates",
@@ -52,23 +52,23 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "PRODUCT",
+    serviceCategory: "BUSINESS_AUTOMATION",
     slug: "ai-receptionist",
     name: "AI Receptionist",
     tagline: "Never miss the call that becomes a job.",
     description:
-      "AI phone answering, website chat, SMS, lead intake, appointment booking, missed-call follow-up, and call summaries. This is a product definition and trial framework — not a voice platform we operate yet. Fulfillment starts with an established third-party AI phone provider.",
+      "Phone, chat, and text coverage so customers can reach you while you are on a job. We set up proven answering and messaging tools, write the scripts in your voice, and make sure inquiries get captured, qualified, and followed up — including after hours.",
     targetCustomer:
-      "Contractors who lose jobs after hours, on the jobsite, or when the office line rolls to voicemail.",
+      "Owners who lose jobs after hours, on the jobsite, or when the office line rolls to voicemail.",
     problemSolved:
-      "Every missed or poorly handled call is a lead that books with a competitor. Owners cannot sit next to the phone and still run the work.",
+      "Every missed or poorly handled call is a lead that books with a competitor. You cannot sit next to the phone and still run the work.",
     features: [
-      "AI phone answering",
-      "Website chat",
-      "SMS",
-      "Lead intake and qualification",
-      "Appointment booking",
+      "Phone answering that does not go to voicemail",
+      "Website chat and text messaging",
+      "Lead intake and basic qualification",
+      "Appointment booking when the calendar allows it",
       "Missed-call follow-up",
-      "Call summaries",
+      "A short summary of what the customer wanted",
     ],
     featureRoadmap: [
       "Contractor-configurable greetings, hours, and qualifying questions",
@@ -100,22 +100,22 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "PRODUCT",
+    serviceCategory: "BUSINESS_AUTOMATION",
     slug: "quotes-and-sales",
     name: "Quotes & Sales",
     tagline: "Send the estimate. Get the yes. Follow up until you do.",
     description:
-      "Estimates and quotes with templates, line items and photos, digital approvals, a sales pipeline, and follow-up. Catalog and trial tracking only — no quote engine in this MVP.",
+      "A clearer way to send estimates, collect a yes, and keep unfinished quotes from dying in the inbox. We set up templates, follow-up reminders, and a simple pipeline using tools you can actually stick with — including automated estimate follow-ups when that is the bottleneck.",
     targetCustomer:
-      "Contractors who still write estimates in email, on paper, or in a spreadsheet that nobody follows up.",
+      "Owners who still write estimates in email, on paper, or in a spreadsheet that nobody follows up.",
     problemSolved:
       "Quotes go out slow, look inconsistent, and die in the inbox. Work is lost because nobody tracked the follow-up.",
     features: [
-      "Estimates and quotes",
-      "Templates",
-      "Line items/photos",
-      "Digital approvals/signatures",
-      "Sales pipeline",
-      "Quote follow-up",
+      "Estimate and quote templates",
+      "Line items and job photos",
+      "A simple way for the customer to approve the work",
+      "A pipeline of open quotes",
+      "Follow-up so estimates do not go cold",
     ],
     featureRoadmap: [
       "Photo markup from the jobsite",
@@ -146,22 +146,22 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "PRODUCT",
+    serviceCategory: "BUSINESS_AUTOMATION",
     slug: "scheduling-and-jobs",
     name: "Scheduling & Jobs",
     tagline: "Who is where, on what job, and what happens next.",
     description:
-      "Calendar, dispatch, crew assignment, job status, recurring jobs, and appointment reminders. Defined as a module for demand testing — the calendar itself is not implemented yet.",
+      "Scheduling and job tracking that is not a whiteboard or a group text. We help you put crew assignment, job status, recurring work, and appointment reminders into a system the office and the field can both see — using calendar and scheduling tools that already exist, wired the way your shop actually runs.",
     targetCustomer:
       "Crews that schedule on a whiteboard, a group text, or one person's head.",
     problemSolved:
-      "Double-books, no-shows, and 'I thought you were going there' waste a day of labor and look unprofessional to the customer.",
+      "Double-books, no-shows, and “I thought you were going there” waste a day of labor and look unprofessional to the customer.",
     features: [
-      "Calendar",
-      "Scheduling/dispatch",
-      "Employee/contractor assignment",
-      "Job status",
-      "Recurring jobs",
-      "Appointment reminders",
+      "A shared calendar instead of a whiteboard",
+      "Crew and job assignment",
+      "Job status the office can see",
+      "Recurring maintenance or service visits",
+      "Appointment reminders to the customer",
     ],
     featureRoadmap: [
       "SMS/email reminders via a messaging provider",
@@ -192,22 +192,21 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "PRODUCT",
+    serviceCategory: "BUSINESS_AUTOMATION",
     slug: "customer-management",
     name: "Customer Management",
     tagline: "Customers, properties, and the history of every job.",
     description:
-      "Customers, contacts, properties/service locations, job history, communication history, and a customer portal. This MVP tracks the module as an offering — it is not the live CRM for homeowners.",
+      "One place for customers, service addresses, job history, and the messages that went with them. We organize what you already have — phone contacts, invoices, email — so the office can answer “what did we do at this house last time?” without digging.",
     targetCustomer:
-      "Contractors whose customer list lives in a phone, a filing cabinet, or last year's invoices.",
+      "Owners whose customer list lives in a phone, a filing cabinet, or last year's invoices.",
     problemSolved:
-      "Nobody can answer 'what did we do at this house last time?' or reach the right contact without digging.",
+      "Nobody can answer what you did at a house last time, or reach the right contact, without digging.",
     features: [
-      "Customers",
-      "Contacts",
-      "Properties/service locations",
-      "Customer/job history",
-      "Communication history",
-      "Customer portal",
+      "Customers and contacts in one place",
+      "Properties and service locations",
+      "Job and communication history",
+      "A cleaner handoff from inquiry to job",
     ],
     featureRoadmap: [
       "Property as first-class record (not just a billing name)",
@@ -238,22 +237,21 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "PRODUCT",
+    serviceCategory: "BUSINESS_AUTOMATION",
     slug: "get-paid",
     name: "Get Paid",
     tagline: "Invoice it, collect it, remind them — without chasing paper.",
     description:
-      "Invoices, online payments, deposits, recurring billing, payment tracking, and reminders. Payments are tracked conceptually in this phase. Stripe (or similar) comes after contractors prove they will pay for this module.",
+      "Invoices, online payment, deposits, and reminders so you are not chasing paper. We set up established payment tools and a follow-up habit so customers can pay without mailing a check — and so outstanding balances are visible instead of living in a folder.",
     targetCustomer:
-      "Contractors who invoice in Word, cash checks late, and have no idea what is outstanding this week.",
+      "Owners who invoice in Word, cash checks late, and have no idea what is outstanding this week.",
     problemSolved:
       "Cash arrives weeks late because paying is inconvenient and nobody is systematically reminding the customer.",
     features: [
-      "Invoices",
-      "Online payments",
-      "Deposits",
-      "Recurring billing",
-      "Payment tracking",
-      "Payment reminders",
+      "Invoices customers can actually pay",
+      "Online payments and deposits",
+      "A view of what is still outstanding",
+      "Payment reminders that go out on a schedule",
     ],
     featureRoadmap: [
       "Stripe (or similar) for cards and ACH",
@@ -284,6 +282,7 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "PRODUCT",
+    serviceCategory: "BUSINESS_AUTOMATION",
     slug: "compliance-and-documentation",
     name: "Compliance & Documentation",
     tagline: "Licenses, insurance, and job files that do not expire unnoticed.",
@@ -325,30 +324,27 @@ export const offeringSeeds: OfferingSeed[] = [
     estimatedThirdPartyCostCents: 800,
     estimatedLaborHoursPerMonth: 2,
     manualEffortNotes: "Collecting and filing docs during pilots.",
-    isPublic: true,
+    isPublic: false,
     sortOrder: 7,
   },
   {
     type: "PRODUCT",
+    serviceCategory: "CUSTOM_TECHNOLOGY",
     slug: "business-intelligence",
     name: "Business Intelligence",
     tagline: "See the numbers that decide whether the business is working.",
     description:
-      "Revenue, jobs, leads, conversion, average job value, outstanding invoices, customer retention, and marketing performance. AI business insights are a future capability — not part of this MVP. This module is a dashboard definition until other modules produce real data.",
+      "A clear view of revenue, jobs, leads, and what is still unpaid — built from the systems you already use. We start with the reports you actually need to run the business, then add dashboards or custom reporting when a spreadsheet cannot keep up.",
     targetCustomer:
       "Owners who run on gut feel and only discover a slow month when payroll is due.",
     problemSolved:
-      "There is no single view of pipeline, production, cash, and marketing — so the owner cannot decide what to fix.",
+      "There is no single view of pipeline, production, cash, and marketing — so you cannot decide what to fix.",
     features: [
-      "Revenue",
-      "Jobs",
-      "Leads",
-      "Conversion",
-      "Average job value",
+      "Revenue and job volume in one place",
+      "Lead and close tracking",
       "Outstanding invoices",
-      "Customer retention",
-      "Marketing performance",
-      "AI business insights (future)",
+      "Customer retention at a glance",
+      "Marketing performance when the data exists",
     ],
     featureRoadmap: [
       "Operational dashboards once Jobs, Quotes, and Get Paid exist",
@@ -378,19 +374,20 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "MANAGED_SERVICE",
+    serviceCategory: "CUSTOMER_ACQUISITION",
     slug: "website-management",
     name: "Website Management",
     tagline: "We keep the site current so you do not have to.",
     description:
-      "Ongoing updates, uptime, content refreshes, form monitoring, and small SEO/copy changes. Fulfilled manually on whatever site they have — including sites from the Website product.",
-    targetCustomer: "Contractors who will not log into a CMS after the first week.",
+      "Ongoing updates, uptime checks, content refreshes, and form monitoring so the site does not quietly rot after launch. We work on the site you have — including ones we built — and tell you each month what changed.",
+    targetCustomer: "Owners who will not log into a website admin after the first week.",
     whatWeDo:
-      "Monitor the site, update services and photos, fix broken forms, apply basic SEO hygiene, and report what changed.",
+      "Watch the site, update services and photos, fix broken forms, keep basic search hygiene current, and send a short log of what we changed.",
     features: [
       "Content and photo updates",
       "Form and uptime checks",
       "Seasonal service copy",
-      "Basic technical hygiene",
+      "Small search and copy fixes",
       "Monthly change log",
     ],
     featureRoadmap: [
@@ -421,20 +418,21 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "MANAGED_SERVICE",
+    serviceCategory: "CUSTOMER_ACQUISITION",
     slug: "local-seo",
     name: "Local SEO",
     tagline: "Show up when someone nearby searches for your trade.",
     description:
-      "Local search visibility: on-page basics, citations, content, and reporting. Fulfilled with existing SEO tools; no proprietary rank engine.",
-    targetCustomer: "Contractors who depend on Google for inbound work in a defined service area.",
+      "Help nearby customers find you when they search for the work you do. We clean up your listings, strengthen the pages that matter, and report what is changing — using established search tools, not a mystery ranking machine. We do not promise #1. We do the work that makes you easier to find.",
+    targetCustomer: "Owners who depend on Google for inbound work in a defined service area.",
     whatWeDo:
-      "Audit local presence, fix citations and on-page issues, publish or update location/service content, and report rankings/leads monthly.",
+      "Review how you show up locally, fix name/address/phone mismatches, improve service-area pages where they help, and send a monthly plain-language report.",
     features: [
-      "Local SEO audit",
-      "Citation cleanup",
-      "Service-area pages (where useful)",
-      "Monthly reporting",
-      "Coordination with GBP Management",
+      "Local presence review",
+      "Name, address, and phone cleanup across listings",
+      "Service-area pages where they actually help",
+      "Coordination with Google Business Profile work",
+      "Monthly reporting in plain language",
     ],
     featureRoadmap: [
       "Rank tracking dashboards",
@@ -464,20 +462,24 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "MANAGED_SERVICE",
+    serviceCategory: "CUSTOMER_ACQUISITION",
     slug: "google-business-profile-management",
     name: "Google Business Profile Management",
-    tagline: "The listing homeowners actually tap.",
+    tagline: "Turn more Google searches into booked jobs.",
     description:
-      "Ongoing GBP posts, photos, Q&A, category hygiene, review replies coordination, and insight reporting.",
-    targetCustomer: "Any contractor whose customers search 'near me' or browse Maps.",
+      "Your Google Business Profile is often the first impression potential customers have of your business. We help you maintain an accurate, active, and professional presence that makes it easier for customers to find you, trust you, and contact you. This is hands-on management of the Google listing you already have — not a software login we hand you and walk away from.",
+    targetCustomer: "Any owner whose customers search nearby or browse Maps before they call.",
     whatWeDo:
-      "Own the weekly cadence of the Google Business Profile: accurate hours/services, fresh photos, posts, Q&A, and a monthly insights summary.",
+      "Keep the profile accurate, post photos and updates, watch reviews, and send a monthly snapshot of calls, website taps, and direction requests.",
     features: [
-      "Profile accuracy",
-      "Posts and photos",
-      "Q&A monitoring",
-      "Insights reporting",
-      "Review reply coordination",
+      "Profile optimization",
+      "Service areas and category management",
+      "Business information kept accurate",
+      "Project photos and regular updates",
+      "Review monitoring and response management",
+      "Local visibility monitoring",
+      "Monthly performance reporting",
+      "Calls, website clicks, and direction requests",
     ],
     featureRoadmap: [
       "Photo/post calendar",
@@ -507,20 +509,20 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "MANAGED_SERVICE",
+    serviceCategory: "CUSTOMER_ACQUISITION",
     slug: "lead-generation",
     name: "Lead Generation",
     tagline: "Paid and partner channels that put jobs on the calendar.",
     description:
-      "Demand generation via ads, search, and networks. Validate economics with existing ad/search channels before any proprietary lead marketplace.",
-    targetCustomer: "Contractors with budget who cannot fill the calendar from referrals alone.",
+      "Campaigns that put inquiries on the calendar when referrals are not enough. We plan and run ads on existing platforms, pair them with landing pages and tracking, and review what turned into real jobs — then we stop spending on channels that do not pay back. Ad spend stays yours.",
+    targetCustomer: "Owners with budget who cannot fill the calendar from referrals alone.",
     whatWeDo:
-      "Plan and run campaigns (search/social/LSA or similar), track cost per lead and cost per booked job, and kill channels that do not pay back.",
+      "Plan campaigns, keep the landing pages and forms working, track cost per inquiry and booked job, and meet monthly on what to keep, cut, or change.",
     features: [
-      "Channel planning",
-      "Campaign management",
-      "Landing/form coordination",
-      "Cost-per-lead tracking",
-      "Monthly economics review",
+      "Campaign planning on existing ad platforms",
+      "Landing pages and form tracking",
+      "Lead source tracking",
+      "Monthly review of what turned into jobs",
     ],
     featureRoadmap: [
       "Lead source into Customer Management",
@@ -551,20 +553,21 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "MANAGED_SERVICE",
+    serviceCategory: "BUSINESS_AUTOMATION",
     slug: "lead-qualification",
     name: "Lead Qualification",
     tagline: "Only the jobs you actually want hit the crew.",
     description:
-      "Human or scripted qualification of inbound leads (forms, calls, chats) against service area, job type, budget, and timing.",
-    targetCustomer: "Contractors drowning in tire-kickers from ads or a busy website.",
+      "Inbound calls, forms, and chats get answered quickly and checked against your rules — service area, job type, timing — so tire-kickers do not eat the day. We set up intake, routing, and a clear handoff to whoever books the work.",
+    targetCustomer: "Owners drowning in tire-kickers from ads or a busy website.",
     whatWeDo:
-      "Respond quickly, qualify against the contractor's rules, book or hand off good jobs, and dispose of the rest with a reason code.",
+      "Respond quickly, qualify against your rules, book or hand off good jobs, and record why the rest were turned down.",
     features: [
-      "Speed-to-lead coverage",
+      "Fast response to new inquiries",
       "Service-area and job-type filters",
-      "Budget/timing questions",
-      "Hand-off to scheduling or sales",
-      "Disqualification reasons",
+      "Budget and timing questions",
+      "Handoff to scheduling or sales",
+      "A reason when a lead is not a fit",
     ],
     featureRoadmap: [
       "Shared scripts with AI Receptionist",
@@ -594,19 +597,20 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "MANAGED_SERVICE",
+    serviceCategory: "BUSINESS_AUTOMATION",
     slug: "sales-follow-up",
     name: "Sales Follow-Up",
     tagline: "The quote does not close itself.",
     description:
-      "A cadence of calls, texts, and emails on open estimates until they are won, lost, or recycled.",
-    targetCustomer: "Contractors who send quotes and then go back to the jobsite.",
+      "A cadence of calls, texts, and emails on open estimates until they are won, lost, or recycled. We work the list so follow-up does not depend on remembering it after a ten-hour day.",
+    targetCustomer: "Owners who send quotes and then go back to the jobsite.",
     whatWeDo:
-      "Work the open-quote list on an agreed cadence, log outcomes, and return a weekly pipeline snapshot.",
+      "Work the open-quote list on an agreed cadence, log outcomes, and send a weekly snapshot of what is still open.",
     features: [
-      "Open-quote cadence",
-      "Call/SMS/email follow-up",
+      "A follow-up cadence for open quotes",
+      "Call, text, and email follow-up",
       "Win/loss reasons",
-      "Weekly pipeline snapshot",
+      "Weekly snapshot of the pipeline",
     ],
     featureRoadmap: [
       "Sequences inside Quotes & Sales",
@@ -636,19 +640,20 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "MANAGED_SERVICE",
+    serviceCategory: "BUSINESS_AUTOMATION",
     slug: "customer-reactivation",
     name: "Customer Reactivation",
     tagline: "Past customers are cheaper than new ads.",
     description:
-      "Campaigns to past customers for maintenance, seasonal work, and overdue follow-up. Start with lists and outreach; automate later.",
-    targetCustomer: "Established contractors with years of invoices and no nurture program.",
+      "Campaigns to past customers for maintenance, seasonal work, and overdue follow-up. We clean up the list you already have, run the outreach, and tell you what came back as booked work.",
+    targetCustomer: "Established businesses with years of invoices and no habit of asking past customers back.",
     whatWeDo:
-      "Build a past-customer list, segment by last job/trade, run a reactivation campaign, and report booked work vs. list size.",
+      "Build a past-customer list, group it by last job, run a reactivation campaign, and report booked work against the list.",
     features: [
       "Past-customer list cleanup",
-      "Seasonal/maintenance offers",
-      "Email/SMS/direct outreach",
-      "Booked-job attribution",
+      "Seasonal and maintenance offers",
+      "Email, text, or direct outreach",
+      "Tracking of booked work from the campaign",
     ],
     featureRoadmap: [
       "Triggers from Customer Management (last job date)",
@@ -678,20 +683,21 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "MANAGED_SERVICE",
+    serviceCategory: "CUSTOMER_ACQUISITION",
     slug: "review-generation",
     name: "Review Generation",
     tagline: "A steady stream of real reviews, not a one-time ask.",
     description:
-      "After-job review requests, monitoring, and response coordination. Uses existing review platforms.",
-    targetCustomer: "Contractors with thin or stale Google reviews relative to competitors.",
+      "After-job review requests, monitoring, and replies so your reputation does not depend on whoever remembered to ask. We use existing review tools and a simple process: ask after the job, watch what comes in, and respond like a professional.",
+    targetCustomer: "Owners with thin or stale Google reviews next to competitors who ask after every job.",
     whatWeDo:
-      "Request reviews after completed jobs, monitor new reviews, draft or post replies per the contractor's voice, and report volume/rating monthly.",
+      "Request reviews after completed jobs, watch new reviews, draft or post replies in your voice, and report volume and rating monthly.",
     features: [
       "After-job review requests",
-      "SMS/email ask templates",
+      "Text and email ask templates",
       "Review monitoring",
-      "Reply drafting/posting",
-      "Monthly reputation report",
+      "Reply drafting and posting",
+      "Monthly reputation summary",
     ],
     featureRoadmap: [
       "Trigger from job completion in Scheduling & Jobs",
@@ -721,6 +727,7 @@ export const offeringSeeds: OfferingSeed[] = [
   },
   {
     type: "MANAGED_SERVICE",
+    serviceCategory: "BUSINESS_AUTOMATION",
     slug: "compliance-administration",
     name: "Compliance Administration",
     tagline: "We chase the paperwork so you can bid the work.",
@@ -759,11 +766,12 @@ export const offeringSeeds: OfferingSeed[] = [
     estimatedThirdPartyCostCents: 500,
     estimatedLaborHoursPerMonth: 4,
     manualEffortNotes: "Phone-and-email chasing of agents and owners.",
-    isPublic: true,
+    isPublic: false,
     sortOrder: 17,
   },
   {
     type: "MANAGED_SERVICE",
+    serviceCategory: "CUSTOMER_ACQUISITION",
     slug: "network-opportunities",
     name: "Network Opportunities",
     tagline: "Work we source or match — not leftover leads.",
@@ -804,7 +812,7 @@ export const offeringSeeds: OfferingSeed[] = [
     estimatedThirdPartyCostCents: 0,
     estimatedLaborHoursPerMonth: 8,
     manualEffortNotes: "Matching is a people business until proven otherwise.",
-    isPublic: true,
+    isPublic: false,
     sortOrder: 18,
   },
 ];

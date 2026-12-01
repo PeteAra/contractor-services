@@ -7,6 +7,7 @@ import {
   implementationLabels,
   investmentLabels,
   offeringTypeLabels,
+  serviceCategoryLabels,
   validationLabels,
 } from "@/lib/labels";
 import { createOffering, updateOffering } from "./actions";
@@ -29,6 +30,12 @@ export function OfferingForm({ offering }: { offering?: Offering }) {
         <Field label="Type">
           <Select name="type" defaultValue={offering?.type ?? OfferingType.PRODUCT}>
             {options(offeringTypeLabels)}
+          </Select>
+        </Field>
+        <Field label="Public category">
+          <Select name="serviceCategory" defaultValue={offering?.serviceCategory ?? ""}>
+            <option value="">Uncategorized / hidden grouping</option>
+            {options(serviceCategoryLabels)}
           </Select>
         </Field>
         <Field label="Slug">

@@ -14,11 +14,11 @@ const newsreader = Newsreader({
 
 export const metadata: Metadata = {
   title: {
-    default: "Turnkey — Contractor business platform",
+    default: "Turnkey — Technology partner for contractors and small businesses",
     template: "%s · Turnkey",
   },
   description:
-    "A product catalog, sales system, and validation framework for turnkey contractor offerings. We define broadly, sell and trial selectively, and build when demand is real.",
+    "We help contractors and small businesses attract more customers, streamline operations, and put technology to work.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

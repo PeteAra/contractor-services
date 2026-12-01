@@ -1,33 +1,33 @@
 import { PublicShell } from "@/components/PublicShell";
-import { PageHeader } from "@/components/ui";
+import { Button, PageHeader } from "@/components/ui";
 
-export const metadata = { title: "How it works" };
+export const metadata = {
+  title: "How we work",
+  description:
+    "Understand the problem. Build the solution. Keep it working — for contractors and small businesses.",
+};
 
 export default function HowItWorksPage() {
   return (
     <PublicShell>
       <div className="mx-auto max-w-3xl px-4 py-14">
         <PageHeader
-          title="How Turnkey works"
-          description="Define the offering. Sell or trial it. Measure demand. Only then invest in the operational software."
+          title="How we work"
+          description="Understand the problem. Build the solution. Keep it working."
         />
         <ol className="space-y-8">
           {[
             {
-              title: "Catalog",
-              body: "Every product module and managed service is listed with the problem it solves, a feature list, a pricing placeholder, and a trial offer. That is enough to have a sales conversation.",
+              title: "Discover",
+              body: "We learn how the business actually runs: where customers come from, which tools you already pay for, and which operational problems cost you jobs or evenings. No stack lecture. We want the leak.",
             },
             {
-              title: "Interest and trials",
-              body: "Contractors tell us what they want. We open trials — often fulfilled with existing third-party tools or a manual workflow — and record what happened.",
+              title: "Implement",
+              body: "We configure, integrate, or build the right solution. Existing software first. Custom work only when off-the-shelf cannot do the job. You will know what we are doing and why before anything goes live.",
             },
             {
-              title: "Subscriptions and feedback",
-              body: "If they stay, we track a subscription and notes. If they leave, we record why. Conversion, revenue, effort, and margin sit next to each offering.",
-            },
-            {
-              title: "Build only what earns it",
-              body: "Stage 1 is manual or a vendor. Stage 2 is our integration. Stage 3 is owning the expensive pieces. Stage 4 is proprietary infrastructure — and only when volume and margin justify it.",
+              title: "Support",
+              body: "We stay available to monitor, maintain, and improve what we put in place. Listings go stale. Workflows drift. Tools change. The relationship is supposed to outlast the first project.",
             },
           ].map((step, index) => (
             <li key={step.title} className="border-b border-line pb-8">
@@ -37,12 +37,14 @@ export default function HowItWorksPage() {
             </li>
           ))}
         </ol>
-        <a
-          href="/interest"
-          className="mt-10 inline-flex rounded-md bg-copper px-4 py-2.5 text-sm font-medium text-white hover:bg-copper-dark"
-        >
-          Request a trial
-        </a>
+        <p className="mt-10 leading-7 text-muted">
+          Many businesses start with getting found — Google, the website, reviews. Once inquiries
+          are coming in, the same conversation often turns to missed calls, slow follow-up, and
+          tools that do not talk to each other. That progression is the point, not a bait-and-switch.
+        </p>
+        <Button href="/interest" className="mt-8">
+          Let&apos;s Talk About Your Business
+        </Button>
       </div>
     </PublicShell>
   );

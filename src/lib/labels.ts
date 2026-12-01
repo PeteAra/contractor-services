@@ -7,6 +7,7 @@ import type {
   InvestmentStage,
   OfferingType,
   OpportunityStage,
+  ServiceCategory,
   SubscriptionStatus,
   TrialStatus,
   ValidationStatus,
@@ -15,6 +16,12 @@ import type {
 export const offeringTypeLabels: Record<OfferingType, string> = {
   PRODUCT: "Product module",
   MANAGED_SERVICE: "Managed service",
+};
+
+export const serviceCategoryLabels: Record<ServiceCategory, string> = {
+  CUSTOMER_ACQUISITION: "Customer Acquisition",
+  BUSINESS_AUTOMATION: "Business Automation",
+  CUSTOM_TECHNOLOGY: "Custom Technology",
 };
 
 export const validationLabels: Record<ValidationStatus, string> = {
